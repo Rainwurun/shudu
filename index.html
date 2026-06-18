@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Sudoku Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <section id="mainMenu" class="main-menu" aria-label="主菜单">
+      <div class="menu-panel">
+        <p class="eyebrow">Sudoku Studio</p>
+        <h1>数独</h1>
+        <p class="menu-meta">制作人：吴润 · v<span data-version>2.1.0</span></p>
+        <div class="menu-difficulty" role="group" aria-label="主菜单难度选择">
+          <button class="chip active" data-menu-difficulty="beginner" type="button">入门</button>
+          <button class="chip" data-menu-difficulty="easy" type="button">简单</button>
+          <button class="chip" data-menu-difficulty="medium" type="button">中等</button>
+          <button class="chip" data-menu-difficulty="hard" type="button">困难</button>
+          <button class="chip" data-menu-difficulty="expert" type="button">专家</button>
+        </div>
+        <div class="menu-actions">
+          <button id="startGameBtn" class="primary-btn" type="button">开始游戏</button>
+          <button id="continueGameBtn" type="button">继续游戏</button>
+        </div>
+        <button id="menuMusicBtn" class="music-btn" type="button" aria-pressed="false">音乐：关</button>
+        <p class="credit-line">
+          音乐：Carefree by Kevin MacLeod，CC BY 4.0
+        </p>
+      </div>
+    </section>
+
+    <main id="gameApp" class="app-shell hidden">
+      <section class="game-panel" aria-label="数独棋盘">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Sudoku Studio</p>
+            <h1>数独</h1>
+            <p class="maker-line">制作人：吴润 · v<span data-version>2.1.0</span></p>
+          </div>
+          <div class="timer-box" aria-label="计时器">
+            <span id="timer">00:00</span>
+            <button id="pauseBtn" class="icon-btn" type="button" title="暂停/继续" aria-label="暂停/继续">
+              <span>||</span>
+            </button>
+          </div>
+        </header>
+
+        <div id="board" class="board" aria-label="数独棋盘"></div>
+      </section>
+
+      <aside class="side-panel" aria-label="游戏控制">
+        <section class="control-block">
+          <div class="difficulty-row" role="group" aria-label="难度选择">
+            <button class="chip active" data-difficulty="beginner" type="button">入门</button>
+            <button class="chip" data-difficulty="easy" type="button">简单</button>
+            <button class="chip" data-difficulty="medium" type="button">中等</button>
+            <button class="chip" data-difficulty="hard" type="button">困难</button>
+            <button class="chip" data-difficulty="expert" type="button">专家</button>
+          </div>
+          <button id="newGameBtn" class="primary-btn" type="button">新游戏</button>
+        </section>
+
+        <section class="control-block">
+          <div class="stats-grid">
+            <div>
+              <span class="stat-label">难度</span>
+              <strong id="difficultyLabel">入门</strong>
+            </div>
+            <div>
+              <span class="stat-label">完成</span>
+              <strong id="completedCount">0</strong>
+            </div>
+            <div>
+              <span class="stat-label">最快</span>
+              <strong id="bestTime">--:--</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="control-block">
+          <div class="mode-row">
+            <button id="noteBtn" class="toggle-btn" type="button" aria-pressed="false">笔记</button>
+            <button id="smartNoteBtn" class="toggle-btn active" type="button" aria-pressed="true">智能笔记</button>
+          </div>
+          <div class="action-grid">
+            <button id="undoBtn" type="button">撤销</button>
+            <button id="redoBtn" type="button">重做</button>
+            <button id="eraseBtn" type="button">清除</button>
+            <button id="hintBtn" type="button">提示</button>
+            <button id="checkBtn" type="button">检查</button>
+            <button id="restartBtn" type="button">重开</button>
+          </div>
+        </section>
+
+        <section class="control-block">
+          <button id="backMenuBtn" type="button">主菜单</button>
+          <button id="musicBtn" class="music-btn" type="button" aria-pressed="false">音乐：关</button>
+          <p class="credit-line">
+            Carefree - Kevin MacLeod · CC BY 4.0
+          </p>
+        </section>
+
+        <section class="number-pad" aria-label="数字输入">
+          <button data-number="1" type="button">1</button>
+          <button data-number="2" type="button">2</button>
+          <button data-number="3" type="button">3</button>
+          <button data-number="4" type="button">4</button>
+          <button data-number="5" type="button">5</button>
+          <button data-number="6" type="button">6</button>
+          <button data-number="7" type="button">7</button>
+          <button data-number="8" type="button">8</button>
+          <button data-number="9" type="button">9</button>
+        </section>
+      </aside>
+    </main>
+
+    <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+      <div class="modal">
+        <p class="eyebrow" id="overlayKicker">完成</p>
+        <h2 id="overlayTitle">漂亮，解出来了</h2>
+        <p id="overlayText">本局用时 00:00。</p>
+        <div class="modal-actions">
+          <button id="overlayCloseBtn" type="button">继续查看</button>
+          <button id="overlayNewBtn" class="primary-btn" type="button">再来一局</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobilePad" class="mobile-pad hidden" aria-label="移动端输入面板">
+      <div class="mobile-pad-bar">
+        <button id="mobileNoteBtn" class="toggle-btn" type="button" aria-pressed="false">笔记</button>
+        <button id="mobileEraseBtn" type="button">删除</button>
+        <button id="mobileCloseBtn" type="button">关闭</button>
+      </div>
+      <div class="mobile-number-grid">
+        <button data-mobile-number="1" type="button">1</button>
+        <button data-mobile-number="2" type="button">2</button>
+        <button data-mobile-number="3" type="button">3</button>
+        <button data-mobile-number="4" type="button">4</button>
+        <button data-mobile-number="5" type="button">5</button>
+        <button data-mobile-number="6" type="button">6</button>
+        <button data-mobile-number="7" type="button">7</button>
+        <button data-mobile-number="8" type="button">8</button>
+        <button data-mobile-number="9" type="button">9</button>
+      </div>
+    </div>
+
+    <audio
+      id="bgm"
+      src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3"
+      preload="none"
+      loop
+    ></audio>
+    <script src="./app.js"></script>
+  </body>
+</html>
